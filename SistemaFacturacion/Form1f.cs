@@ -19,28 +19,6 @@ namespace SistemaFacturacion
         public Form1()
         {
             InitializeComponent();
-            this.Height = 650;
-
-            Button btnAdministrar = new Button();
-
-            btnAdministrar.Text = "Administrar productos";
-            btnAdministrar.Width = 180;
-            btnAdministrar.Height = 40;
-            btnAdministrar.Left = 20;
-            btnAdministrar.Left = 20;
-            btnAdministrar.Top = 450;
-
-            btnAdministrar.Click += (sender, e) =>
-            {
-                using (FrmProductos ventana = new FrmProductos())
-                {
-                    ventana.ShowDialog();
-                }
-
-                CargarProductos();
-            };
-
-            Controls.Add(btnAdministrar);
         }
 
         // Esto se ejecuta automáticamente al abrir la aplicación
@@ -176,6 +154,7 @@ namespace SistemaFacturacion
             int idProducto = Convert.ToInt32(producto["ID_Producto"]);
             string nombre = producto["Nombre"].ToString();
             decimal precio = Convert.ToDecimal(producto["Precio"]);
+            int stockDisponible = Convert.ToInt32(producto["Stock"]);
 
             if (!int.TryParse(txtCantidad.Text, out int cantidad)
                 || cantidad <= 0)
@@ -184,20 +163,7 @@ namespace SistemaFacturacion
                 return;
             }
 
-            decimal subtotal = precio * cantidad;
-
-            dgvDetalle.Rows.Add(
-                idProducto,
-                nombre,
-                precio,
-                cantidad,
-                subtotal
-            );
-
-            int stockDisponible = Convert.ToInt32(producto["Stock"]);
-
-            // Sumamos las unidades de este producto
-            // que ya están agregadas al carrito.
+            // Contar las unidades que ya están en el carrito.
             int cantidadEnCarrito = 0;
 
             foreach (DataGridViewRow fila in dgvDetalle.Rows)
@@ -215,6 +181,7 @@ namespace SistemaFacturacion
                 }
             }
 
+            // Validar las existencias antes de agregar.
             if (cantidad > stockDisponible - cantidadEnCarrito)
             {
                 MessageBox.Show(
@@ -227,6 +194,17 @@ namespace SistemaFacturacion
 
                 return;
             }
+
+            // Agregar únicamente si hay suficiente stock.
+            decimal subtotal = precio * cantidad;
+
+            dgvDetalle.Rows.Add(
+                idProducto,
+                nombre,
+                precio,
+                cantidad,
+                subtotal
+            );
 
             CalcularTotales();
             txtCantidad.Clear();
@@ -492,6 +470,16 @@ namespace SistemaFacturacion
             {
                 autores.ShowDialog(this);
             }
+        }
+
+        private void btnAdministrarProductos_Click(object sender, EventArgs e)
+        {
+            using (FrmProductos ventana = new FrmProductos())
+            {
+                ventana.ShowDialog(this);
+            }
+
+            CargarProductos();
         }
     }
 }

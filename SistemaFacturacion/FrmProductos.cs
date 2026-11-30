@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
@@ -12,152 +11,34 @@ namespace SistemaFacturacion
         private readonly string conexionString =
             @"Server=localhost\SQLEXPRESS;Database=TiendaFacturacionDB;Trusted_Connection=True;";
 
-        private TextBox txtCodigo;
-        private TextBox txtNombre;
-        private TextBox txtPrecio;
-        private TextBox txtBuscar;
-        private NumericUpDown nudStock;
-        private ComboBox cboCategoria;
-        private DataGridView dgvProductos;
-
         private int idSeleccionado = 0;
         private bool productoActivo = true;
-        private Button btnEstado;
 
         public FrmProductos()
         {
             InitializeComponent();
-            CrearInterfaz();
+
+            // Vincular eventos
+            Load += FrmProductos_Load;
+            btnAgregar.Click += BtnAgregar_Click;
+            btnActualizar.Click += BtnActualizar_Click;
+            btnEstado.Click += BtnDesactivar_Click;
+            btnLimpiar.Click += BtnLimpiar_Click;
+            txtBuscar.TextChanged += TxtBuscar_TextChanged;
+            dgvProductos.CellClick += DgvProductos_CellClick;
+        }
+
+        private void FrmProductos_Load(object sender, EventArgs e)
+        {
             CargarCategorias();
             CargarProductos();
+            LimpiarCampos();
         }
 
-        private Label CrearEtiqueta(string texto, int x, int y)
+        private void TxtBuscar_TextChanged(object sender, EventArgs e)
         {
-            return new Label
-            {
-                Text = texto,
-                Location = new Point(x, y),
-                AutoSize = true,
-                Font = new Font("Segoe UI", 10)
-            };
-        }
-
-        private TextBox CrearTexto(int x, int y, int ancho)
-        {
-            return new TextBox
-            {
-                Location = new Point(x, y),
-                Width = ancho,
-                Font = new Font("Segoe UI", 10)
-            };
-        }
-
-        private Button CrearBoton(
-            string texto, int x, int y, Color color,
-            EventHandler accion)
-        {
-            Button boton = new Button
-            {
-                Text = texto,
-                Location = new Point(x, y),
-                Size = new Size(135, 38),
-                BackColor = color,
-                ForeColor = Color.White,
-                FlatStyle = FlatStyle.Flat,
-                Cursor = Cursors.Hand
-            };
-
-            boton.FlatAppearance.BorderSize = 0;
-            boton.Click += accion;
-            Controls.Add(boton);
-
-            return boton;
-        }
-
-        private void CrearInterfaz()
-        {
-            Text = "Administración de productos";
-            Size = new Size(950, 680);
-            MinimumSize = new Size(950, 680);
-            StartPosition = FormStartPosition.CenterScreen;
-            BackColor = Color.FromArgb(245, 247, 250);
-            Font = new Font("Segoe UI", 10);
-
-            Label titulo = new Label
-            {
-                Text = "ADMINISTRACIÓN DE PRODUCTOS",
-                Location = new Point(25, 20),
-                AutoSize = true,
-                Font = new Font("Segoe UI", 18, FontStyle.Bold),
-                ForeColor = Color.FromArgb(35, 55, 80)
-            };
-            Controls.Add(titulo);
-
-            Controls.Add(CrearEtiqueta("Código", 30, 85));
-            txtCodigo = CrearTexto(30, 110, 160);
-            Controls.Add(txtCodigo);
-
-            Controls.Add(CrearEtiqueta("Nombre", 220, 85));
-            txtNombre = CrearTexto(220, 110, 300);
-            Controls.Add(txtNombre);
-
-            Controls.Add(CrearEtiqueta("Precio ($)", 550, 85));
-            txtPrecio = CrearTexto(550, 110, 130);
-            Controls.Add(txtPrecio);
-
-            Controls.Add(CrearEtiqueta("Existencias", 710, 85));
-            nudStock = new NumericUpDown
-            {
-                Location = new Point(710, 110),
-                Width = 160,
-                Maximum = 1000000,
-                Minimum = 0
-            };
-            Controls.Add(nudStock);
-
-            Controls.Add(CrearEtiqueta("Categoría", 30, 160));
-            cboCategoria = new ComboBox
-            {
-                Location = new Point(30, 185),
-                Width = 300,
-                DropDownStyle = ComboBoxStyle.DropDownList
-            };
-            Controls.Add(cboCategoria);
-
-            CrearBoton("Agregar", 30, 240,
-                Color.SeaGreen, BtnAgregar_Click);
-
-            CrearBoton("Actualizar", 180, 240,
-                Color.SteelBlue, BtnActualizar_Click);
-
-            btnEstado = CrearBoton("Desactivar", 330, 240,
-            Color.IndianRed, BtnDesactivar_Click);
-
-            CrearBoton("Limpiar", 480, 240,
-                Color.DimGray, BtnLimpiar_Click);
-
-            Controls.Add(CrearEtiqueta("Buscar producto", 30, 315));
-            txtBuscar = CrearTexto(30, 340, 450);
-            txtBuscar.TextChanged += (s, e) => CargarProductos();
-            Controls.Add(txtBuscar);
-
-            dgvProductos = new DataGridView
-            {
-                Location = new Point(30, 390),
-                Size = new Size(860, 220),
-                ReadOnly = true,
-                AllowUserToAddRows = false,
-                AllowUserToDeleteRows = false,
-                SelectionMode = DataGridViewSelectionMode.FullRowSelect,
-                MultiSelect = false,
-                AutoSizeColumnsMode =
-                    DataGridViewAutoSizeColumnsMode.Fill,
-                BackgroundColor = Color.White
-            };
-
-            dgvProductos.CellClick += DgvProductos_CellClick;
-            Controls.Add(dgvProductos);
+            CargarProductos();
+            LimpiarCampos();
         }
 
         private void CargarCategorias()
@@ -285,8 +166,8 @@ namespace SistemaFacturacion
                 }
 
                 MessageBox.Show("Producto agregado correctamente.");
-                LimpiarCampos();
                 CargarProductos();
+                LimpiarCampos();
             }
             catch (Exception ex)
             {
@@ -322,6 +203,7 @@ namespace SistemaFacturacion
                         new SqlCommand(consulta, conexion))
                     {
                         AgregarParametros(comando);
+
                         comando.Parameters.Add("@ID", SqlDbType.Int)
                             .Value = idSeleccionado;
 
@@ -331,8 +213,8 @@ namespace SistemaFacturacion
                 }
 
                 MessageBox.Show("Producto actualizado.");
-                LimpiarCampos();
                 CargarProductos();
+                LimpiarCampos();
             }
             catch (Exception ex)
             {
@@ -365,8 +247,8 @@ namespace SistemaFacturacion
                     new SqlConnection(conexionString))
                 using (SqlCommand comando = new SqlCommand(
                     @"UPDATE Productos
-              SET Activo = @Activo
-              WHERE ID_Producto = @ID", conexion))
+                      SET Activo = @Activo
+                      WHERE ID_Producto = @ID", conexion))
                 {
                     comando.Parameters.Add("@Activo", SqlDbType.Bit)
                         .Value = !productoActivo;
@@ -390,8 +272,8 @@ namespace SistemaFacturacion
                         ? "Producto desactivado correctamente."
                         : "Producto reactivado correctamente.");
 
-                LimpiarCampos();
                 CargarProductos();
+                LimpiarCampos();
             }
             catch (Exception ex)
             {
@@ -423,7 +305,7 @@ namespace SistemaFacturacion
         }
 
         private void DgvProductos_CellClick(
-    object sender, DataGridViewCellEventArgs e)
+            object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
 
@@ -451,16 +333,13 @@ namespace SistemaFacturacion
             else
                 cboCategoria.SelectedIndex = -1;
 
-            // Identificar si el producto está activo.
             productoActivo = Convert.ToBoolean(
                 fila.Cells["Activo"].Value);
 
-            // Cambiar el texto del botón.
             btnEstado.Text = productoActivo
                 ? "Desactivar"
                 : "Reactivar";
 
-            // Cambiar el color del botón.
             btnEstado.BackColor = productoActivo
                 ? Color.IndianRed
                 : Color.SeaGreen;
@@ -480,6 +359,7 @@ namespace SistemaFacturacion
             nudStock.Value = 0;
             cboCategoria.SelectedIndex = -1;
             dgvProductos.ClearSelection();
+
             productoActivo = true;
             btnEstado.Text = "Desactivar";
             btnEstado.BackColor = Color.IndianRed;

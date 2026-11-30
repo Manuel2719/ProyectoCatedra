@@ -95,10 +95,40 @@ INNER JOIN dbo.Categorias c ON c.Nombre = v.Categoria
 WHERE NOT EXISTS (SELECT 1 FROM dbo.Productos p WHERE p.Codigo = v.Codigo);
 GO
 
+-- Tabla de usuarios para el inicio de sesion.
+IF OBJECT_ID(N'dbo.Usuarios', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.Usuarios (
+        ID_Usuario INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+        Nombre VARCHAR(100) NOT NULL,
+        Usuario NVARCHAR(50) NOT NULL UNIQUE,
+        ContrasenaHash VARBINARY(32) NOT NULL,
+        Activo BIT NOT NULL DEFAULT 1
+    );
+END;
+GO
+
+-- Usuario inicial para pruebas.
+IF NOT EXISTS (
+    SELECT 1 FROM dbo.Usuarios WHERE Usuario = N'admin'
+)
+BEGIN
+    INSERT INTO dbo.Usuarios
+        (Nombre, Usuario, ContrasenaHash, Activo)
+    VALUES
+        ('Administrador', N'admin',
+         HASHBYTES('SHA2_256', N'Admin123'), 1);
+END;
+GO
+
 -- Comprobacion final
 SELECT ID_Categoria, Nombre FROM dbo.Categorias ORDER BY ID_Categoria;
 SELECT p.Codigo, p.Nombre, p.Precio, p.Stock, p.Activo, c.Nombre AS Categoria
 FROM dbo.Productos p
 LEFT JOIN dbo.Categorias c ON c.ID_Categoria = p.ID_Categoria
 ORDER BY p.Codigo;
+GO
+
+SELECT ID_Usuario, Nombre, Usuario, Activo
+FROM dbo.Usuarios;
 GO

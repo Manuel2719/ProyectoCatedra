@@ -28,8 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.btnFacturar = new System.Windows.Forms.Button();
             this.dgvDetalle = new System.Windows.Forms.DataGridView();
             this.lblTotal = new System.Windows.Forms.Label();
@@ -39,19 +39,20 @@
             this.btnEliminar = new System.Windows.Forms.Button();
             this.btnAutores = new System.Windows.Forms.Button();
             this.pnlEncabezado = new System.Windows.Forms.Panel();
-            this.label6 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
             this.pnlProducto = new System.Windows.Forms.Panel();
+            this.label5 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.btnAgregar = new System.Windows.Forms.Button();
             this.txtCantidad = new System.Windows.Forms.TextBox();
             this.txtPrecio = new System.Windows.Forms.TextBox();
             this.txtProducto = new System.Windows.Forms.TextBox();
-            this.label5 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.pnlTotal = new System.Windows.Forms.Panel();
             this.btnAdministrarProductos = new System.Windows.Forms.Button();
+            this.lblDescuento = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDetalle)).BeginInit();
             this.pnlEncabezado.SuspendLayout();
             this.pnlProducto.SuspendLayout();
@@ -66,7 +67,7 @@
             this.btnFacturar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnFacturar.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnFacturar.ForeColor = System.Drawing.Color.White;
-            this.btnFacturar.Location = new System.Drawing.Point(15, 50);
+            this.btnFacturar.Location = new System.Drawing.Point(15, 64);
             this.btnFacturar.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btnFacturar.Name = "btnFacturar";
             this.btnFacturar.Size = new System.Drawing.Size(320, 42);
@@ -80,21 +81,18 @@
             this.dgvDetalle.AllowUserToAddRows = false;
             this.dgvDetalle.AllowUserToDeleteRows = false;
             this.dgvDetalle.AllowUserToResizeRows = false;
-            dataGridViewCellStyle7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(247)))));
-            dataGridViewCellStyle7.ForeColor = System.Drawing.Color.Empty;
-            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.Empty;
-            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.Color.Empty;
-            this.dgvDetalle.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(247)))));
+            this.dgvDetalle.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvDetalle.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvDetalle.BackgroundColor = System.Drawing.Color.White;
-            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(55)))), ((int)(((byte)(80)))));
-            dataGridViewCellStyle8.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle8.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(55)))), ((int)(((byte)(80)))));
-            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvDetalle.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(55)))), ((int)(((byte)(80)))));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(55)))), ((int)(((byte)(80)))));
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvDetalle.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvDetalle.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDetalle.EnableHeadersVisualStyles = false;
             this.dgvDetalle.Location = new System.Drawing.Point(25, 338);
@@ -114,7 +112,7 @@
             this.lblTotal.AutoSize = true;
             this.lblTotal.Font = new System.Drawing.Font("Segoe UI", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotal.ForeColor = System.Drawing.Color.SeaGreen;
-            this.lblTotal.Location = new System.Drawing.Point(15, 10);
+            this.lblTotal.Location = new System.Drawing.Point(15, 24);
             this.lblTotal.Name = "lblTotal";
             this.lblTotal.Size = new System.Drawing.Size(276, 38);
             this.lblTotal.TabIndex = 6;
@@ -195,6 +193,16 @@
             this.pnlEncabezado.Size = new System.Drawing.Size(898, 80);
             this.pnlEncabezado.TabIndex = 15;
             // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.ForeColor = System.Drawing.Color.White;
+            this.label7.Location = new System.Drawing.Point(26, 45);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(281, 23);
+            this.label7.TabIndex = 16;
+            this.label7.Text = "Registro y procesamiento de ventas";
+            // 
             // label6
             // 
             this.label6.AutoSize = true;
@@ -205,16 +213,6 @@
             this.label6.Size = new System.Drawing.Size(411, 41);
             this.label6.TabIndex = 0;
             this.label6.Text = "SISTEMA DE FACTURACION";
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.ForeColor = System.Drawing.Color.White;
-            this.label7.Location = new System.Drawing.Point(26, 45);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(281, 23);
-            this.label7.TabIndex = 16;
-            this.label7.Text = "Registro y procesamiento de ventas";
             // 
             // pnlProducto
             // 
@@ -234,6 +232,15 @@
             this.pnlProducto.Name = "pnlProducto";
             this.pnlProducto.Size = new System.Drawing.Size(860, 200);
             this.pnlProducto.TabIndex = 17;
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Location = new System.Drawing.Point(15, 100);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(190, 23);
+            this.label5.TabIndex = 19;
+            this.label5.Text = "Nombre de el producto";
             // 
             // label4
             // 
@@ -296,15 +303,6 @@
             this.txtProducto.Size = new System.Drawing.Size(310, 30);
             this.txtProducto.TabIndex = 13;
             // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(15, 100);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(190, 23);
-            this.label5.TabIndex = 19;
-            this.label5.Text = "Nombre de el producto";
-            // 
             // label8
             // 
             this.label8.AutoSize = true;
@@ -320,11 +318,12 @@
             // 
             this.pnlTotal.BackColor = System.Drawing.Color.White;
             this.pnlTotal.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlTotal.Controls.Add(this.lblDescuento);
             this.pnlTotal.Controls.Add(this.lblTotal);
             this.pnlTotal.Controls.Add(this.btnFacturar);
-            this.pnlTotal.Location = new System.Drawing.Point(525, 513);
+            this.pnlTotal.Location = new System.Drawing.Point(525, 505);
             this.pnlTotal.Name = "pnlTotal";
-            this.pnlTotal.Size = new System.Drawing.Size(350, 106);
+            this.pnlTotal.Size = new System.Drawing.Size(350, 125);
             this.pnlTotal.TabIndex = 19;
             // 
             // btnAdministrarProductos
@@ -342,6 +341,17 @@
             this.btnAdministrarProductos.Text = "administrar productos";
             this.btnAdministrarProductos.UseVisualStyleBackColor = false;
             this.btnAdministrarProductos.Click += new System.EventHandler(this.btnAdministrarProductos_Click);
+            // 
+            // lblDescuento
+            // 
+            this.lblDescuento.AutoSize = true;
+            this.lblDescuento.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDescuento.ForeColor = System.Drawing.Color.SeaGreen;
+            this.lblDescuento.Location = new System.Drawing.Point(17, 2);
+            this.lblDescuento.Name = "lblDescuento";
+            this.lblDescuento.Size = new System.Drawing.Size(138, 25);
+            this.lblDescuento.TabIndex = 21;
+            this.lblDescuento.Text = "Descuento: 0%";
             // 
             // Form1
             // 
@@ -399,6 +409,7 @@
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Panel pnlTotal;
         private System.Windows.Forms.Button btnAdministrarProductos;
+        private System.Windows.Forms.Label lblDescuento;
     }
 }
 

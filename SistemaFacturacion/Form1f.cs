@@ -8,11 +8,12 @@ namespace SistemaFacturacion
 {
     public partial class Form1 : Form
     {
-        // Variable para ir sumando el dinero de la venta actual
+        // Variable para ir sumando el dinero de la venta
         decimal totalFactura = 0;
         decimal subtotalFactura = 0;
         decimal impuestoFactura = 0;
         decimal descuentoFactura = 0;
+        decimal porcentajeDescuento = 0;
 
         string conexionString = @"Server=localhost\SQLEXPRESS; Database=TiendaFacturacionDB; Trusted_Connection=True;";
 
@@ -21,7 +22,6 @@ namespace SistemaFacturacion
             InitializeComponent();
         }
 
-        // Esto se ejecuta automáticamente al abrir la aplicación
         private void Form1_Load(object sender, EventArgs e)
         {
             ConfigurarTabla();
@@ -36,7 +36,7 @@ namespace SistemaFacturacion
 
         private void CalcularTotales()
         {
-            // El precio de los productos ya incluye IVA.
+            // Los precios de los productos ya incluyen IVA.
             decimal totalConIVA = 0;
 
             foreach (DataGridViewRow fila in dgvDetalle.Rows)
@@ -48,23 +48,48 @@ namespace SistemaFacturacion
                     fila.Cells["Subtotal"].Value);
             }
 
-            // Calculamos la base imponible y el IVA incluido.
+            // Determinar el porcentaje de descuento.
+            if (totalConIVA >= 100)
+            {
+                porcentajeDescuento = 0.10m;
+            }
+            else if (totalConIVA >= 50)
+            {
+                porcentajeDescuento = 0.05m;
+            }
+            else
+            {
+                porcentajeDescuento = 0;
+            }
+
+            // Subtotal sin IVA.
             subtotalFactura = Math.Round(
                 totalConIVA / 1.13m, 2,
                 MidpointRounding.AwayFromZero);
 
-            impuestoFactura = totalConIVA - subtotalFactura;
+            // Total final con el descuento aplicado.
+            totalFactura = Math.Round(
+                totalConIVA * (1 - porcentajeDescuento), 2,
+                MidpointRounding.AwayFromZero);
 
-            // Por ahora no aplicamos descuentos.
-            descuentoFactura = 0;
+            // Base imponible después del descuento.
+            decimal subtotalConDescuento = Math.Round(
+                totalFactura / 1.13m, 2,
+                MidpointRounding.AwayFromZero);
 
-            totalFactura = totalConIVA - descuentoFactura;
+            // Descuento sin IVA.
+            descuentoFactura = subtotalFactura - subtotalConDescuento;
+
+            // IVA correspondiente al importe descontado.
+            impuestoFactura = totalFactura - subtotalConDescuento;
 
             lblTotal.Text =
                 "Total a pagar: $" + totalFactura.ToString("N2");
+
+            lblDescuento.Text =
+            "Descuento: " + porcentajeDescuento.ToString("P0");
         }
 
-        // Prepara las columnas de la tabla para que no inicie vacía
 
         private void ConfigurarTabla()
         {
@@ -311,7 +336,6 @@ namespace SistemaFacturacion
 
 
                                 // Descontamos las unidades vendidas.
-                                // La condición evita que el stock quede negativo.
                                 string sqlStock = @"
                                 UPDATE Productos
                                 SET Stock = Stock - @Cantidad
@@ -414,13 +438,18 @@ namespace SistemaFacturacion
 
 
             factura.AppendLine(
-                "Subtotal sin IVA: $" + subtotalFactura.ToString("N2"));
+            "Subtotal sin IVA: $" + subtotalFactura.ToString("N2"));
 
             factura.AppendLine(
-                "IVA incluido (13%): $" + impuestoFactura.ToString("N2"));
+                "Descuento (" + porcentajeDescuento.ToString("P0") +
+                "): -$" + descuentoFactura.ToString("N2"));
 
             factura.AppendLine(
-                "Descuento: $" + descuentoFactura.ToString("N2"));
+                "Subtotal con descuento: $" +
+                (subtotalFactura - descuentoFactura).ToString("N2"));
+
+            factura.AppendLine(
+                "IVA (13%): $" + impuestoFactura.ToString("N2"));
 
             factura.AppendLine("------------------------------");
 
